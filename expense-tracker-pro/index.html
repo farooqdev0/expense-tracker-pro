@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker Pro V3</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+
+        <header>
+
+            <h1>💰 Expense Tracker Pro V3</h1>
+
+            <div class="header-actions">
+
+                <select id="currency">
+
+                    <option value="₹">INR</option>
+                    <option value="$">USD</option>
+                    <option value="€">EUR</option>
+                    <option value="₨">PKR</option>
+
+                </select>
+
+                <button id="themeBtn">
+                    🌙 Dark Mode
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- Balance -->
+
+        <div class="balance-card">
+
+            <h2>Current Balance</h2>
+
+            <h1 id="balance">
+                ₹0.00
+            </h1>
+
+        </div>
+
+        <!-- Summary -->
+
+        <div class="summary-grid">
+
+            <div class="summary-card income">
+
+                <h3 id="incomeTotal">₹0.00</h3>
+                <p>💵 Total Income</p>
+
+            </div>
+
+            <div class="summary-card expense">
+
+                <h3 id="expenseTotal">₹0.00</h3>
+                <p>💸 Total Expenses</p>
+
+            </div>
+
+            <div class="summary-card balance-box">
+
+                <h3 id="netBalance">₹0.00</h3>
+                <p>🏦 Net Balance</p>
+
+            </div>
+
+        </div>
+
+        <!-- Budget Section -->
+
+        <div class="card">
+
+            <h2>🎯 Monthly Budget</h2>
+
+            <div class="budget-box">
+
+                <input type="number"
+                    id="budgetInput"
+                    placeholder="Enter Monthly Budget">
+
+                <button onclick="setBudget()">
+                    Save Budget
+                </button>
+
+            </div>
+
+            <div class="progress-wrapper">
+
+                <div id="budgetProgress"></div>
+
+            </div>
+
+            <p id="budgetStatus">
+                Budget Status
+            </p>
+
+        </div>
+
+        <!-- Monthly Summary -->
+
+        <div class="monthly-summary">
+
+            <h2>📊 Monthly Summary</h2>
+
+            <div class="month-grid">
+
+                <div class="month-card">
+
+                    <h3 id="monthIncome">
+                        ₹0.00
+                    </h3>
+
+                    <p>This Month Income</p>
+
+                </div>
+
+                <div class="month-card">
+
+                    <h3 id="monthExpense">
+                        ₹0.00
+                    </h3>
+
+                    <p>This Month Expense</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Analytics -->
+
+        <div class="card">
+
+            <h2>📈 Analytics</h2>
+
+            <canvas id="expenseChart"></canvas>
+
+        </div>
+
+        <!-- Add Transaction -->
+
+        <div class="card">
+
+            <h2>➕ Add Transaction</h2>
+
+            <div class="form-grid">
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Transaction Title">
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Amount">
+
+                <select id="category">
+
+                    <option value="Food">🍔 Food</option>
+                    <option value="Shopping">🛒 Shopping</option>
+                    <option value="Transport">🚗 Transport</option>
+                    <option value="Bills">📄 Bills</option>
+                    <option value="Salary">💼 Salary</option>
+                    <option value="Other">📦 Other</option>
+
+                </select>
+
+                <select id="type">
+
+                    <option value="income">
+                        Income
+                    </option>
+
+                    <option value="expense">
+                        Expense
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button
+                class="add-btn"
+                onclick="addTransaction()">
+
+                ➕ Add Transaction
+
+            </button>
+
+        </div>
+
+        <!-- Search -->
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search Transactions...">
+
+        </div>
+
+        <!-- Transaction History -->
+
+        <div class="card">
+
+            <h2>📜 Transaction History</h2>
+
+            <div id="transactionList">
+
+                <div class="empty-state">
+
+                    <h3>📭 No Transactions Found</h3>
+
+                    <p>Add your first transaction to get started.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Actions -->
+
+        <div class="action-buttons">
+
+            <button onclick="exportData()">
+                📥 Export JSON
+            </button>
+
+            <button onclick="exportCSV()">
+                📄 Export CSV
+            </button>
+
+            <button onclick="clearAllData()">
+                🗑 Clear All
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
